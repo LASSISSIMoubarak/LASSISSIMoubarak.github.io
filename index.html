@@ -1,1144 +1,263 @@
 <!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Moubarak LASSISSI | Data Scientist &amp; ML Engineer</title>
-    <meta name="description" content="Portfolio de Moubarak LASSISSI, Data Scientist orienté statistique appliquée, machine learning et industrialisation, avec des expériences en aéronautique, océanographie et santé.">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --bg: #050b16;
-            --bg-2: #0d1729;
-            --panel: rgba(15, 23, 42, 0.76);
-            --panel-strong: rgba(15, 23, 42, 0.92);
-            --line: rgba(148, 163, 184, 0.18);
-            --primary: #8b5cf6;
-            --secondary: #38bdf8;
-            --accent: #34d399;
-            --text: #edf2ff;
-            --muted: #aab7cc;
-            --shadow: 0 28px 70px rgba(5, 9, 20, 0.45);
-            --radius: 24px;
-        }
-
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            margin: 0;
-            font-family: 'Inter', 'Segoe UI', sans-serif;
-            background:
-                radial-gradient(circle at top left, rgba(139, 92, 246, 0.18), transparent 24%),
-                radial-gradient(circle at right, rgba(56, 189, 248, 0.14), transparent 28%),
-                linear-gradient(180deg, var(--bg) 0%, #091423 100%);
-            color: var(--text);
-            line-height: 1.7;
-        }
-
-        a { color: inherit; }
-        img { display: block; max-width: 100%; }
-
-        .container {
-            width: min(1180px, calc(100% - 28px));
-            margin: 0 auto;
-        }
-
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background: rgba(5, 11, 22, 0.7);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-        }
-
-        .nav-container {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            min-height: 72px;
-        }
-
-        .logo {
-            text-decoration: none;
-            color: white;
-            font-size: 1.1rem;
-            font-weight: 900;
-            letter-spacing: 0.14em;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 1.7rem;
-            margin: 0;
-            padding: 0;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--muted);
-            font-weight: 600;
-            transition: color 0.2s ease;
-        }
-
-        .nav-links a:hover { color: #fff; }
-
-        .nav-toggle {
-            display: none;
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            border: 1px solid var(--line);
-            background: transparent;
-            color: white;
-            cursor: pointer;
-        }
-
-        header {
-            position: relative;
-            overflow: hidden;
-            padding: 104px 0 92px;
-            background-color: #f6f6f1;
-            background-image:
-                linear-gradient(rgba(16, 24, 28, 0.045) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(16, 24, 28, 0.045) 1px, transparent 1px);
-            background-size: 44px 44px;
-            border-bottom: 1px solid #deded6;
-        }
-
-        header::after {
-            content: "";
-            position: absolute;
-            top: -180px;
-            right: 5%;
-            width: 460px;
-            height: 460px;
-            border: 1px solid rgba(18, 122, 96, 0.16);
-            border-radius: 50%;
-            box-shadow: 0 0 0 28px rgba(18, 122, 96, 0.035), 0 0 0 56px rgba(18, 122, 96, 0.025);
-            pointer-events: none;
-        }
-
-        .hero {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 72px;
-            align-items: center;
-        }
-
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.7rem;
-            padding: 0.5rem 0.8rem;
-            border-radius: 6px;
-            background: #ffffff;
-            border: 1px solid #d9ddd7;
-            color: #146b58;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-        }
-
-        .hero h1 {
-            max-width: 760px;
-            margin: 1.35rem 0 1.1rem;
-            color: #111817;
-            line-height: 0.98;
-            letter-spacing: -0.07em;
-            font-size: clamp(3.1rem, 5.6vw, 6rem);
-            font-weight: 900;
-            font-family: 'Manrope', 'Segoe UI', sans-serif;
-        }
-
-        .gradient-text {
-            color: #11785f;
-        }
-
-        .tagline {
-            display: inline-block;
-            color: #17201d;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            font-size: 1.03rem;
-            letter-spacing: 0.01em;
-        }
-
-        .hero p {
-            max-width: 560px;
-            margin: 0;
-            color: #59645f;
-            font-size: 1.06rem;
-        }
-
-        .hero .sector-line {
-            margin-top: 0.8rem;
-            font-size: 0.92rem;
-        }
-
-        .hero-contact {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.7rem 1.2rem;
-            margin-top: 1.35rem;
-        }
-
-        .hero-contact a {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            color: #52605a;
-            font-size: 0.82rem;
-            font-weight: 700;
-            text-decoration: none;
-        }
-
-        .hero-contact a:hover { color: #11785f; }
-
-        .hero-guides {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 14px;
-            margin-top: 54px;
-        }
-
-        .guide-card {
-            display: flex;
-            align-items: center;
-            gap: 0.9rem;
-            min-height: 92px;
-            padding: 16px 18px;
-            border: 1px solid #d9ded8;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.84);
-            color: #111817;
-            text-decoration: none;
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .guide-card:hover {
-            transform: translateY(-3px);
-            border-color: #79aa99;
-            box-shadow: 0 12px 24px rgba(32, 44, 39, 0.09);
-        }
-
-        .guide-card i {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 36px;
-            height: 36px;
-            flex-shrink: 0;
-            border-radius: 6px;
-            background: #e8f2ed;
-            color: #11785f;
-        }
-
-        .guide-card strong,
-        .guide-card span { display: block; }
-
-        .guide-card strong { font-size: 0.9rem; }
-
-        .guide-card span {
-            margin-top: 0.15rem;
-            color: #68736c;
-            font-size: 0.74rem;
-        }
-
-        .guide-card > .fa-arrow-up-right {
-            width: auto;
-            height: auto;
-            margin-left: auto;
-            background: transparent;
-            color: #7a8981;
-        }
-
-        .cta-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            margin-top: 2rem;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.6rem;
-            text-decoration: none;
-            padding: 0.9rem 1.45rem;
-            border-radius: 999px;
-            font-weight: 700;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .btn:hover { transform: translateY(-2px); }
-
-        .btn-primary {
-            background: #111817;
-            color: white;
-            box-shadow: 0 16px 30px rgba(17, 24, 23, 0.18);
-        }
-
-        .btn-secondary {
-            background: #ffffff;
-            border: 1px solid #cdd4ce;
-            color: #111817;
-        }
-
-        .hero-card {
-            position: relative;
-            width: min(100%, 304px);
-            justify-self: end;
-            padding: 18px 18px 16px;
-            border: 1px solid #d5dad3;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.86);
-            box-shadow: 0 26px 60px rgba(32, 44, 39, 0.12);
-        }
-
-        .hero-card::before {
-            content: "";
-            position: absolute;
-            inset: 8px;
-            border-radius: 7px;
-            border: 1px solid rgba(18, 122, 96, 0.24);
-            pointer-events: none;
-        }
-
-        .profile-photo {
-            position: relative;
-            z-index: 1;
-            width: min(100%, 264px);
-            margin: 0 auto 14px;
-            border-radius: 7px;
-            border: 1px solid #d8ded8;
-            box-shadow: 0 16px 34px rgba(28, 42, 36, 0.14);
-        }
-
-        .metrics {
-            position: relative;
-            z-index: 1;
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 12px;
-        }
-
-        .stat {
-            text-align: center;
-            padding: 13px 8px;
-            border-radius: 7px;
-            background: #f7f8f4;
-            border: 1px solid #e1e5df;
-        }
-
-        .stat strong {
-            display: block;
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: #111817;
-        }
-
-        .stat span {
-            font-size: 0.72rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: #68736c;
-        }
-
-        section {
-            padding: 82px 0;
-        }
-
-        .section-header {
-            margin-bottom: 28px;
-        }
-
-        .project-group-header {
-            margin-top: 58px;
-        }
-
-        .about-lead {
-            max-width: 920px;
-            margin: -10px 0 30px;
-            color: #52605a;
-            font-size: 1.08rem;
-            line-height: 1.8;
-        }
-
-        .section-label {
-            color: #ffffff;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            margin-bottom: 0.65rem;
-        }
-
-        h2 {
-            margin: 0;
-            color: #fff;
-            font-size: clamp(2rem, 3vw, 2.8rem);
-            line-height: 1.1;
-            letter-spacing: -0.04em;
-        }
-
-        .about-grid,
-        .skills-grid,
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        .info-card,
-        .skill-card,
-        .contact-card {
-            background: rgba(17, 24, 39, 0.76);
-            border: 1px solid var(--line);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 26px 22px;
-        }
-
-        .info-card h3,
-        .skill-card h3,
-        .contact-card h3 {
-            margin: 0 0 12px;
-            color: white;
-            font-size: 1.2rem;
-        }
-
-        .info-card p,
-        .skill-card p,
-        .contact-card p {
-            margin: 0;
-            color: #ffffff;
-        }
-
-        .icon-box {
-            width: 52px;
-            height: 52px;
-            border-radius: 16px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 18px;
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(56, 189, 248, 0.18));
-            border: 1px solid rgba(139, 92, 246, 0.28);
-            color: #dfeaff;
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        .project-card {
-            background: rgba(17, 24, 39, 0.82);
-            border: 1px solid var(--line);
-            border-radius: 24px;
-            box-shadow: var(--shadow);
-            padding: 20px;
-            opacity: 0;
-            transform: translateY(18px);
-            transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-        }
-
-        .project-card.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .project-card:hover {
-            transform: translateY(-5px);
-            border-color: rgba(56, 189, 248, 0.55);
-            box-shadow: 0 35px 60px rgba(8, 15, 28, 0.54);
-        }
-
-        .project-card h3 {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            margin: 0 0 0.8rem;
-            color: white;
-            font-size: 1.08rem;
-        }
-
-        .card-icon {
-            width: 38px;
-            height: 38px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 12px;
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(56, 189, 248, 0.18));
-            border: 1px solid rgba(139, 92, 246, 0.35);
-            color: #e5ebff;
-            flex-shrink: 0;
-        }
-
-        .project-card p {
-            margin: 0;
-            color: #ffffff;
-        }
-
-        .experience-list {
-            margin: 0;
-            padding-left: 1.2rem;
-            color: #52605a;
-        }
-
-        .experience-list li + li {
-            margin-top: 0.55rem;
-        }
-
-        .project-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
-            margin: 1rem 0 0.9rem;
-        }
-
-        .tech-badge {
-            display: inline-flex;
-            border-radius: 999px;
-            padding: 0.38rem 0.7rem;
-            background: rgba(148, 163, 184, 0.07);
-            border: 1px solid rgba(148, 163, 184, 0.15);
-            color: #e6efff;
-            font-size: 0.7rem;
-            font-weight: 600;
-        }
-
-        .project-links {
-            margin-top: 1.25rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.7rem;
-        }
-
-        .github-link,
-        .demo-link {
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            border-radius: 999px;
-            padding: 0.72rem 0.95rem;
-            font-size: 0.8rem;
-            font-weight: 700;
-            transition: transform 0.2s ease;
-        }
-
-        .github-link:hover,
-        .demo-link:hover { transform: translateY(-2px); }
-
-        .github-link {
-            background: white;
-            color: #0b1220;
-        }
-
-        .demo-link {
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.25);
-            color: #e6f4ff;
-        }
-
-        .skill-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
-            margin-top: 1rem;
-        }
-
-        .skill-item {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.52rem 0.8rem;
-            border-radius: 999px;
-            background: rgba(139, 92, 246, 0.08);
-            border: 1px solid rgba(139, 92, 246, 0.18);
-            color: #f1ebff;
-            font-size: 0.8rem;
-            font-weight: 700;
-        }
-
-        .contact-card a {
-            color: white;
-            text-decoration: none;
-        }
-
-        footer {
-            padding: 30px 0 60px;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-            text-align: center;
-        }
-
-        @media (max-width: 980px) {
-            .hero,
-            .about-grid,
-            .skills-grid,
-            .projects-grid,
-            .contact-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .hero {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
-
-            .hero-card { justify-self: center; }
-
-            .cta-row {
-                justify-content: center;
-            }
-
-            .hero-contact { justify-content: center; }
-
-            .hero-guides {
-                grid-template-columns: 1fr;
-                max-width: 560px;
-                margin-right: auto;
-                margin-left: auto;
-            }
-        }
-
-        @media (max-width: 720px) {
-            .nav-links { display: none; }
-            .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
-
-            .hero {
-                position: relative;
-                text-align: left;
-            }
-
-            .hero h1 { font-size: clamp(2rem, 9vw, 2.6rem); }
-
-            .hero > div:first-child {
-                padding-right: 138px;
-            }
-
-            .hero-card {
-                position: absolute;
-                top: 18px;
-                right: 14px;
-                z-index: 2;
-                width: 116px;
-                padding: 8px;
-            }
-
-            .hero-card::before { inset: 5px; }
-
-            .profile-photo {
-                width: 98px;
-                margin-bottom: 0;
-            }
-
-            .cta-row,
-            .hero-contact { justify-content: flex-start; }
-
-            .about-grid,
-            .skills-grid,
-            .projects-grid,
-            .contact-grid,
-            .metrics {
-                grid-template-columns: 1fr;
-            }
-
-            .section-header {
-                margin-bottom: 18px;
-            }
-        }
-
-        .nav-links.open {
-            display: flex;
-            position: absolute;
-            right: 12px;
-            top: 76px;
-            flex-direction: column;
-            gap: 0.8rem;
-            background: rgba(12, 18, 29, 0.96);
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            padding: 1rem 1.2rem;
-            box-shadow: var(--shadow);
-        }
-
-        body {
-            background: #f6f6f1;
-            color: #111817;
-        }
-
-        nav {
-            background: rgba(246, 246, 241, 0.92);
-            border-bottom-color: #deded6;
-        }
-
-        .logo { color: #111817; }
-
-        .nav-links a { color: #52605a; }
-        .nav-links a:hover { color: #11785f; }
-
-        .nav-toggle {
-            border-color: #cdd4ce;
-            color: #111817;
-        }
-
-        section { background: #f6f6f1; }
-
-        h2 { color: #111817; }
-
-        .info-card,
-        .skill-card,
-        .contact-card,
-        .project-card {
-            background: #ffffff;
-            border-color: #dfe3dd;
-            box-shadow: 0 18px 42px rgba(32, 44, 39, 0.08);
-        }
-
-        .info-card h3,
-        .skill-card h3,
-        .contact-card h3,
-        .project-card h3 { color: #111817; }
-
-        .info-card p,
-        .skill-card p,
-        .contact-card p,
-        .project-card p { color: #52605a; }
-
-        .section-label { color: #11785f; }
-
-        .icon-box {
-            background: #e8f2ed;
-            border-color: #b9d7ca;
-            color: #11785f;
-        }
-
-        .card-icon {
-            background: #e8f2ed;
-            border-color: #b9d7ca;
-            color: #11785f;
-        }
-
-        .tech-badge,
-        .skill-item {
-            background: #f0f4f0;
-            border-color: #d5e1d9;
-            color: #315247;
-        }
-
-        .demo-link {
-            background: #e8f2ed;
-            border-color: #b9d7ca;
-            color: #176b56;
-        }
-
-        .contact-card a { color: #176b56; }
-
-        footer {
-            background: #f6f6f1;
-            border-top-color: #deded6;
-            color: #68736c;
-        }
-
-        .nav-links.open {
-            background: #ffffff;
-            border-color: #dfe3dd;
-        }
-
-        /* Text-led layout: keep entries as readable sections, not cards or grids. */
-        .hero-guides { display: none; }
-        .hero {
-            grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr);
-            gap: 48px;
-        }
-        .hero-card {
-            align-self: start;
-            justify-self: end;
-            width: min(100%, 400px);
-            padding: 0;
-            border: 0;
-            background: transparent;
-            box-shadow: none;
-        }
-        .hero-card::before { display: none; }
-        .hero-card .profile-photo {
-            border: 0;
-            border-radius: 8px;
-            box-shadow: 0 16px 34px rgba(28, 42, 36, 0.14);
-        }
-        .hero-card .about-lead {
-            max-width: none;
-            margin: 18px 0 0;
-            font-size: 0.96rem;
-            line-height: 1.65;
-        }
-        .hero-card .about-lead + .about-lead { margin-top: 0.65rem; }
-        .about-grid,
-        .skills-grid,
-        .projects-grid,
-        .contact-grid,
-        .experience-listing,
-        .project-list,
-        .skills-list {
-            display: block;
-        }
-
-        .project-card,
-        .info-card,
-        .skill-card,
-        .contact-card {
-            padding: 1.35rem 0;
-            border: 0;
-            border-bottom: 1px solid #dfe3dd;
-            border-radius: 0;
-            background: transparent;
-            box-shadow: none;
-            opacity: 1;
-            transform: none;
-            transition: none;
-        }
-
-        .project-card:hover,
-        .project-card.visible {
-            transform: none;
-            box-shadow: none;
-        }
-
-        .project-card h3,
-        .info-card h3,
-        .skill-card h3,
-        .contact-card h3 {
-            display: block;
-            margin-bottom: 0.45rem;
-            font-size: 1.16rem;
-        }
-
-        .project-card h3 { color: #111817; }
-        .project-card p { color: #52605a; }
-        .project-card p + p { margin-top: 0.55rem; }
-        .experience-context { color: #68736c; font-size: 0.9rem; font-weight: 500; }
-        .experience-listing .project-meta { display: none; }
-        .experience-list { margin-top: 0.6rem; }
-        .tech-badge { padding: 0; border: 0; background: transparent; color: #52605a; }
-        .tech-badge + .tech-badge::before { content: " · "; }
-        .project-tools { font-size: 0.9rem; }
-        .project-links { margin-top: 0.7rem; }
-        .github-link,
-        .demo-link {
-            display: inline;
-            padding: 0;
-            border: 0;
-            border-radius: 0;
-            background: transparent;
-            color: #11785f;
-            text-decoration: underline;
-            text-underline-offset: 0.18em;
-        }
-
-        .skills-list p { margin: 0; padding: 0.9rem 0; border-bottom: 1px solid #dfe3dd; color: #52605a; }
-        .skills-list strong { color: #111817; }
-        #projects > .container > .section-header h2 {
-            font-size: clamp(2.4rem, 6vw, 4rem);
-            letter-spacing: -0.055em;
-        }
-        .contact-list { display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; margin: 0; padding: 0; list-style: none; }
-        .contact-list a { color: #11785f; font-weight: 700; text-underline-offset: 0.2em; }
-        :focus-visible { outline: 3px solid #11785f; outline-offset: 4px; }
-        section[id] { scroll-margin-top: 88px; }
-
-        @media (max-width: 720px) {
-            .hero {
-                grid-template-columns: 1fr;
-                gap: 24px;
-                text-align: center;
-            }
-            .hero > div:first-child { padding-right: 0; }
-            .hero-card {
-                position: static;
-                justify-self: center;
-                width: min(100%, 220px);
-                padding: 0;
-            }
-            .profile-photo { width: 100%; }
-            .hero h1 { font-size: clamp(2.2rem, 10vw, 3rem); }
-            .cta-row,
-            .hero-contact { justify-content: center; }
-            .cta-row { gap: 10px; }
-            .btn { padding: 0.78rem 1rem; }
-            .contact-list { display: block; }
-            .contact-list li + li { margin-top: 0.7rem; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-        }
-    </style>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Portfolio de Moubarak LASSISSI, ingénieur statisticien en biostatistique, modélisation et data science.">
+  <meta name="theme-color" content="#f3f5ef">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Moubarak LASSISSI | Ingénieur statisticien">
+  <meta property="og:description" content="Biostatistique, modélisation et data science : projets, résultats et parcours.">
+  <meta property="og:url" content="https://lassissimoubarak.github.io/">
+  <meta property="og:image" content="https://lassissimoubarak.github.io/assets/portfolio/powerbi-overview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Moubarak LASSISSI | Statistique, biostatistique et modélisation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="portfolio.js" defer></script>
 </head>
 <body>
-    <nav>
-        <div class="container nav-container">
-            <a href="#top" class="logo">ML</a>
-            <button class="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-                <i class="fas fa-bars"></i>
-            </button>
-            <ul class="nav-links">
-                <li><a href="#experience">Parcours professionnel</a></li>
-                <li><a href="#projects">Projets</a></li>
-                <li><a href="#skills">Compétences</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
+  <header class="site-header">
+    <a class="wordmark" href="#accueil" aria-label="Moubarak LASSISSI, accueil">
+      <span class="wordmark-mark">ML</span>
+      <span>Moubarak LASSISSI</span>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#profil">Profil</a>
+      <a href="#projets">Projets</a>
+      <a href="#parcours">Diplômes</a>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#approche">Approche</a>
+      <a href="#recherche">Recherche</a>
+      <a class="language-switch" href="index.en.html" lang="en" hreflang="en" aria-label="English version">EN</a>
     </nav>
+    <a class="header-contact" href="mailto:lassissimoubarak20@gmail.com">Me contacter <span aria-hidden="true">↗</span></a>
+  </header>
 
-    <header id="top">
-        <div class="container hero">
-            <div>
-                <h1>Data Scientist &amp; Data Analyst</h1>
-                <p><strong>Secteurs d’expertise :</strong> océanographie, santé, activités commerciales et industrielles, ainsi que gouvernance des données, notamment en contexte aérospatial.</p>
-                <div class="cta-row">
-                    <a href="#experience" class="btn btn-primary"><i class="fas fa-chart-line"></i> Voir mon parcours professionnel</a>
-                </div>
-                <div class="hero-contact" aria-label="Informations de contact">
-                    <a href="mailto:lassissimoubarak20@gmail.com"><i class="fas fa-envelope"></i> lassissimoubarak20@gmail.com</a>
-                    <a href="https://www.linkedin.com/in/moubarak-lassissi-610b87202" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
-                    <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
-                </div>
-            </div>
-            <div class="hero-card">
-                <img src="Moubarak.png" alt="Moubarak LASSISSI" class="profile-photo">
-                <p class="about-lead">Data Scientist et Data Analyst, je suis également ouvert à des postes en data engineering ou en statistique. Je pars des besoins métier et de la qualité des données pour produire des analyses, des modèles et des outils de restitution adaptés à leur usage.</p>
-                <p class="about-lead">Mon parcours m’a conduit de l’océanographie et de la recherche en génétique statistique à la BI et à la prévision des ventes en environnement industriel.</p>
-            </div>
-        </div>
-    </header>
-
-    <section id="experience">
-        <div class="container">
-            <div class="section-header">
-                <h2>Parcours professionnel</h2>
-            </div>
-            <div class="experience-listing">
-                <article class="project-card">
-                    <h3>Data Analyst &amp; BI Specialist - Stage <span class="experience-context">Parker Aerospace · Angers · Avril–septembre 2026</span></h3>
-                    <div class="project-meta">
-                        <span class="tech-badge">Parker Aerospace</span>
-                        <span class="tech-badge">Avr. 2026 – Sept. 2026</span>
-                        <span class="tech-badge">Angers</span>
-                    </div>
-                    <ul class="experience-list">
-                        <li>Conception et automatisation de rapports Power BI avec Power Automate ; exploration des données avec SQL, Power Query et DAX.</li>
-                        <li>Contribution à un benchmark de modèles pour analyser et prévoir les ventes de six sites, après les travaux de BI et de reporting.</li>
-                        <li>Extraction et traitement par lots de données DB2, création d’un tableau de bord interactif, participation aux tests et au déploiement. Comparaison d’un réseau de neurones, de Gradient Boosting et d’une régression pénalisée ; résultats détaillés confidentiels.</li>
-                        <li>Exploration, jointure et parallélisation des données issues des tables Orders et Shipment, avec des jeux pouvant atteindre 300 000 lignes et 800 colonnes.</li>
-                        <li>Outils : Power BI, Power Automate, SQL, Power Query, DAX, DB2, Python/Dash, multiprocessing, Docker, Azure DevOps et Azure.</li>
-                    </ul>
-                </article>
-                <article class="project-card">
-                    <h3>Projet de recherche en génétique statistique et bioinformatique <span class="experience-context">Université d’Angers · Octobre 2025–mars 2026</span></h3>
-                    <div class="project-meta">
-                        <span class="tech-badge">Université d’Angers</span>
-                        <span class="tech-badge">Oct. 2025 – Mars 2026</span>
-                        <span class="tech-badge">Angers</span>
-                    </div>
-                    <ul class="experience-list">
-                        <li>Analyses statistiques, dont ANOVA multifactorielle, pour étudier des effets génétiques et leurs interactions.</li>
-                        <li>Étude de tests du rapport de vraisemblance et de la détection de QTL par simulation sous différentes hypothèses.</li>
-                        <li>Analyse de réseaux de régulation génétique avec ARACNE et évaluation des réseaux reconstruits.</li>
-                        <li>Co-auteur de <em>The likelihood ratio test for gene mapping in the general framework of location-scale families</em>, travail disponible sur HAL : <a href="https://hal.science/hal-05757737/" target="_blank" rel="noopener">hal-05757737</a>.</li>
-                    </ul>
-                </article>
-                <article class="project-card">
-                    <h3>Data Scientist - Stage <span class="experience-context">PokaPok &amp; IMT Atlantique · Brest · Mars–septembre 2025</span></h3>
-                    <div class="project-meta">
-                        <span class="tech-badge">PokaPok</span>
-                        <span class="tech-badge">Mars 2025 – Sept. 2025</span>
-                        <span class="tech-badge">Brest</span>
-                    </div>
-                    <ul class="experience-list">
-                        <li>Travail sur le contrôle qualité et l’amélioration d’un algorithme de détection d’anomalies appliqué à plus de 4 millions d’observations océanographiques.</li>
-                        <li>Poursuite à PokaPok du projet commencé à IMT Atlantique.</li>
-                        <li>Optimisation de modèles MLP et RNN et analyse des erreurs de prédiction.</li>
-                        <li>Mise en place du monitoring et orchestration de pipelines MLOps.</li>
-                    </ul>
-                </article>
-                <article class="project-card">
-                    <h3>Statisticien <span class="experience-context">KARA VILLE · Kara, Togo · Février 2021–août 2022</span></h3>
-                    <div class="project-meta">
-                        <span class="tech-badge">KARA VILLE</span>
-                        <span class="tech-badge">Fév. 2021 – Août 2022</span>
-                        <span class="tech-badge">Kara, Togo</span>
-                    </div>
-                    <ul class="experience-list">
-                        <li>Gestion et analyse de données budgétaires et d’indicateurs de performance académique.</li>
-                        <li>Administration de bases de données éducatives et contrôle de leur qualité.</li>
-                        <li>Production de rapports et tableaux de bord pour appuyer la prise de décision.</li>
-                    </ul>
-                </article>
-            </div>
-        </div>
+  <main>
+    <section class="profile-panel" id="profil" aria-labelledby="profile-name">
+      <div class="profile-portrait"><img src="Moubarak.png" alt="Portrait de Moubarak LASSISSI"></div>
+      <div class="profile-main">
+        <p class="eyebrow"><span class="status-dot"></span> Profil professionnel</p>
+        <h1 id="profile-name">Moubarak LASSISSI</h1>
+        <p class="profile-role">Ingénieur statisticien <span>Biostatistique · Modélisation · Data Science</span></p>
+      </div>
+      <div class="profile-facts">
+        <div><span>DIPLÔMES</span><strong>Master Data Sciences · Université d’Angers<br>Master Ingénierie Statistique · Nantes Université</strong></div>
+        <div><span>DOMAINES</span><strong>Données omiques · survie<br>Modèles statistiques</strong></div>
+        <div><span>BASE</span><strong>Angers<br>Mobilité nationale</strong></div>
+        <div><span>CONTACT</span><a href="mailto:lassissimoubarak20@gmail.com">Email ↗</a><a href="https://www.linkedin.com/in/moubarak-lassissi-610b87202" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      </div>
     </section>
 
-    <section id="projects">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-label">Projets et recherches</div>
-                <h2>Réalisations personnelles et recherches</h2>
-            </div>
-            <h3 class="project-group-header">Modélisation bayésienne</h3>
-            <div class="project-list">
-                <article class="project-card">
-                    <h3>Survie clinique bayésienne avec RStan</h3>
-                    <p>Modèle Weibull AFT appliqué aux 312 participants randomisés du jeu historique PBC, avec prise en compte de la censure à droite. Le rapport de temps médian estimé pour la D-pénicillamine est de 1,06 (intervalle crédible à 95 % : 0,85–1,31) ; cet intervalle inclut 1 et ne permet pas de conclure à un effet du traitement.</p>
-                    <p class="project-tools">R, RStan, Stan, modèle de survie, MCMC.</p>
-                    <p class="project-tools">Diagnostic de référence : 4 chaînes, aucune divergence, R-hat maximal de 1,0008.</p>
-                    <p class="project-links"><a class="github-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Modelisation%20Bay%C3%A9sienne/PBC_RStan_Bayes" target="_blank" rel="noopener">Code, résultats et méthodologie</a></p>
-                </article>
-                <article class="project-card">
-                    <h3>Prévision solaire bayésienne en Python et R</h3>
-                    <p>Deux implémentations d’une régression bayésienne Normal-Inverse-Gamma échantillonnée par Gibbs pour estimer la production solaire à 15 minutes et quantifier l’incertitude. Sur un test chronologique de 826 observations, la MAE est de 2&nbsp;420,75 en Python et 2&nbsp;425,35 en R, contre 2&nbsp;495,88 pour la référence de persistance.</p>
-                    <p class="project-tools">Python, R, Gibbs, régression bayésienne, séries temporelles.</p>
-                    <p class="project-tools">Expérience exploratoire sur environ 34 jours et deux centrales solaires.</p>
-                    <p class="project-links"><a class="github-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Modelisation%20Bay%C3%A9sienne/Pr%C3%A9vision%20solaire" target="_blank" rel="noopener">Code, résultats et méthodologie</a></p>
-                </article>
-            </div>
-            <div class="project-list">
-                <article class="project-card">
-                    <h3>Séries temporelles biologiques : glycémie simulée <span class="experience-context">Projet en cours</span></h3>
-                    <p>Exploration en R de trajectoires simulées inspirées de la glycémie : visualisation, statistiques descriptives, tests de stationnarité et estimation d’un processus stochastique.</p>
-                    <p>Objectif à venir : comparer des approches de prévision individualisée et les évaluer sur des observations futures et des individus non utilisés pour l’apprentissage. Les prévisions ne sont pas encore implémentées</p>
-                    <p class="project-tools">R, séries temporelles, simulation, processus d’Ornstein-Uhlenbeck.</p>
-                    <p class="project-links"><a class="github-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Biostatistiques/Glycemie%20stochastique" target="_blank" rel="noopener">Voir le projet GitHub</a></p>
-                </article>
-                <article class="project-card">
-                    <h3>Assistant IA local pour la gestion des candidatures</h3>
-                    <p>Application développée avec un LLM local pour centraliser des offres, évaluer leur adéquation avec mon profil et suivre les candidatures. Elle prépare des brouillons de CV et de lettres de motivation à relire, avec export en DOCX, PDF ou LaTeX.</p>
-                    <p class="project-tools">Qwen, Ollama, Flask et SQLite.</p>
-                    <p class="project-links"><a class="github-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Candidatures" target="_blank" rel="noopener">Voir le projet GitHub</a></p>
-                </article>
-                <article class="project-card">
-                    <h3>Tableau de bord quantitatif des devises et marchés financiers</h3>
-                    <p>Application interactive de suivi des cours historiques et des rendements de paires de devises, cryptoactifs, du S&amp;P 500 et d’Apple. Elle calcule des indicateurs de risque et de performance, notamment les moyennes mobiles, la volatilité, la VaR et le drawdown maximal, à partir de données synchronisées dans PostgreSQL.</p>
-                    <p class="project-tools">R Shiny, tidyquant, PostgreSQL, Neon et ggplot2.</p>
-                    <p class="project-links"><a class="github-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak" target="_blank" rel="noopener">Voir le dépôt GitHub</a></p>
-                </article>
-                <article class="project-card">
-                    <h3>Recherche en santé : analyse de survie <span class="experience-context">Challenge QRT</span></h3>
-                    <p>Exploration de données, création de variables et modélisation de survie en oncologie ; C-index obtenu : 0,74.</p>
-                    <p class="project-links"><a class="github-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Biostatistiques/DATA%20CHALLENGE%20QRT" target="_blank" rel="noopener">Voir le projet GitHub</a></p>
-                </article>
-            </div>
-
-            <div class="project-list">
-                <article class="project-card">
-                    <h3>Santé et apprentissage automatique</h3>
-                    <p>Pipeline reproductible de préparation des données, d’entraînement et de prédiction pour la classification du cancer du sein, avec un modèle de régression logistique développé avec scikit-learn.</p>
-                    <p class="project-links"><a class="github-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/mlops/mlops_breast_cancer" target="_blank" rel="noopener">Voir le projet GitHub</a></p>
-                </article>
-                <article class="project-card">
-                    <h3>Machine learning et deep learning</h3>
-                    <p>Explorations en NLP autour des LLM : Transformers, embeddings et recherche sémantique, introduction au RAG, classification de texte et génération de titres avec T5. Autres travaux en vision par ordinateur (classification d’images et segmentation) et en apprentissage par renforcement (DQN et PPO).</p>
-                    <p class="project-links">
-                        <a class="github-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/NLP" target="_blank" rel="noopener">NLP</a>
-                        <a class="github-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Traitement%20d%27image" target="_blank" rel="noopener">Vision</a>
-                        <a class="github-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Reinforcement%20Learning" target="_blank" rel="noopener">Apprentissage par renforcement</a>
-                    </p>
-                </article>
-                <article class="project-card">
-                    <h3>Data engineering : traitement distribué</h3>
-                    <p>Travaux pratiques de traitement distribué de données avec PySpark et MapReduce.</p>
-                    <p class="project-links">
-                        <a class="github-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/SparkBigData/PySpark" target="_blank" rel="noopener">PySpark</a>
-                        <a class="github-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/SparkBigData/Map_reduce" target="_blank" rel="noopener">MapReduce</a>
-                    </p>
-                </article>
-                <article class="project-card">
-                    <h3>Prévision de trafic ferroviaire <span class="experience-context">Challenge SNCF</span></h3>
-                    <p>Analyse exploratoire et prévision du trafic avec SARIMA et XGBoost ; MAE de 0,8 sur les données du challenge.</p>
-                    <p class="project-links">
-                        <a class="github-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Data%20challenge" target="_blank" rel="noopener">Dossier GitHub</a>
-                        <a class="github-link" href="Rapport.pdf" target="_blank" rel="noopener">Lire le rapport PDF</a>
-                    </p>
-                </article>
-            </div>
+    <section class="intro" id="accueil" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="eyebrow">Mon approche</p>
+        <h2 id="intro-title">Des données complexes,<br><em>des conclusions solides.</em></h2>
+        <p class="intro-lead">Mon parcours relie l’océanographie, la recherche en génétique statistique et la BI en environnement industriel. Je mobilise la statistique et la data science pour produire des analyses, des modèles et des outils de restitution adaptés à leur usage.</p>
+        <div class="intro-actions">
+          <a class="button button-primary" href="#projets">Explorer les projets <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="mailto:lassissimoubarak20@gmail.com">lassissimoubarak20@gmail.com <span aria-hidden="true">↗</span></a>
         </div>
+      </div>
+      <div class="intro-visual" aria-label="Courbes de survie postérieures issues d'une analyse bayésienne avec RStan">
+        <img src="assets/portfolio/pbc-survival.png" alt="Courbes de survie postérieures par groupe de traitement, avec intervalles crédibles à 95 %">
+        <div class="visual-caption"><span>FIG. 01</span><span>Modèle Weibull AFT · RStan</span></div>
+      </div>
+      <div class="intro-index" aria-hidden="true">STATISTIQUE<br>APPLIQUÉE / 2026</div>
     </section>
 
-    <section id="skills">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-label">Compétences</div>
-                <h2>Stack technique</h2>
-            </div>
-            <div class="skills-list">
-                <p><strong>Analyse &amp; BI :</strong> SQL, Power BI, Power Query, DAX, Power Automate.</p>
-                <p><strong>Statistique &amp; machine learning :</strong> Python, scikit-learn, XGBoost, modèles de séries temporelles, analyse de survie.</p>
-                <p><strong>Deep learning, LLM &amp; RAG :</strong> PyTorch, Transformers, modèles de langage, embeddings, recherche sémantique et RAG.</p>
-                <p><strong>Data engineering &amp; déploiement :</strong> ETL/ELT, Spark, Docker, Azure, Azure DevOps.</p>
-            </div>
-        </div>
+    <section class="proof-strip" aria-label="Quelques résultats vérifiables">
+      <div class="proof-item"><span class="proof-value">312</span><span class="proof-label">participants randomisés<br>dans l’analyse PBC</span></div>
+      <div class="proof-item"><span class="proof-value">0</span><span class="proof-label">divergence observée<br>dans l’ajustement RStan</span></div>
+      <div class="proof-item"><span class="proof-value">R · Python</span><span class="proof-label">implémentations cohérentes<br>de la prévision bayésienne</span></div>
+      <p class="proof-note">Résultats liés à des projets d’étude ; leurs limites sont détaillées dans chaque fiche.</p>
     </section>
 
-    <section id="contact">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-label">Contact</div>
-                <h2>Travaillons ensemble</h2>
-            </div>
-            <ul class="contact-list">
-                <li><a href="mailto:lassissimoubarak20@gmail.com">lassissimoubarak20@gmail.com</a></li>
-                <li><a href="https://www.linkedin.com/in/moubarak-lassissi-610b87202" target="_blank" rel="noopener">LinkedIn</a></li>
-                <li><a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak" target="_blank" rel="noopener">GitHub</a></li>
-            </ul>
+    <section class="work-section" id="projets" aria-labelledby="work-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Sélection · 04 études de cas</p>
+          <h2 id="work-title">Du modèle à la décision.</h2>
         </div>
+        <p class="section-intro">Des projets appliqués en survie, prévision et business intelligence, avec méthodes, résultats et périmètre explicités.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtrer les projets">
+        <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">Tous</button>
+        <button class="filter-button" type="button" data-filter="biostat" aria-pressed="false">Biostatistique</button>
+        <button class="filter-button" type="button" data-filter="modelisation" aria-pressed="false">Modélisation</button>
+        <button class="filter-button" type="button" data-filter="bi" aria-pressed="false">BI</button>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card" data-category="biostat modelisation">
+          <a class="project-image" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/blob/main/Modelisation%20Bay%C3%A9sienne/PBC_RStan_Bayes/README.md" aria-label="Ouvrir l'étude de survie clinique bayésienne">
+            <img src="assets/portfolio/pbc-survival.png" alt="Courbes de survie estimées pour le groupe placebo et le groupe D-pénicillamine">
+            <span class="image-index">01 / BIOSTATISTIQUE</span>
+          </a>
+          <div class="project-copy">
+            <div class="project-kicker"><span>R · Stan · RStan</span><span>Survie clinique</span></div>
+            <h3>Survie clinique bayésienne</h3>
+            <p class="project-question">Comment modéliser le temps jusqu’à transplantation ou décès en tenant compte des observations censurées ?</p>
+            <p>J’ai ajusté un modèle Weibull AFT sur les 312 participants randomisés de l’essai PBC, avec quatre chaînes et vérification des diagnostics de convergence.</p>
+            <div class="result-line"><span class="result-label">Rapport de temps médian</span><strong>1,06 <small>[0,85 ; 1,31]</small></strong></div>
+            <p class="project-caveat">L’intervalle crédible inclut 1 : cette analyse ne permet pas de conclure à un effet thérapeutique.</p>
+            <a class="project-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/blob/main/Modelisation%20Bay%C3%A9sienne/PBC_RStan_Bayes/README.md">Méthode et résultats <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="modelisation">
+          <a class="project-image" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/blob/main/Modelisation%20Bay%C3%A9sienne/Pr%C3%A9vision%20solaire/README.md" aria-label="Ouvrir l'étude de prévision solaire bayésienne">
+            <img src="assets/portfolio/solar-forecast.png" alt="Production solaire réelle comparée à une prévision bayésienne et au baseline de persistance">
+            <span class="image-index">02 / PRÉVISION</span>
+          </a>
+          <div class="project-copy">
+            <div class="project-kicker"><span>Python · R · Gibbs</span><span>Séries temporelles</span></div>
+            <h3>Prévision solaire bayésienne</h3>
+            <p class="project-question">La régression bayésienne améliore-t-elle une référence simple de persistance à 15 minutes ?</p>
+            <p>J’ai implémenté le même modèle Normal-Inverse-Gamma en Python et en R, puis comparé les prévisions sur un test chronologique commun.</p>
+            <div class="result-line"><span class="result-label">MAE · Python / persistance</span><strong>2 420,75 <small>/ 2 495,88</small></strong></div>
+            <p class="project-caveat">Expérience sur environ 34 jours et deux centrales ; ce n’est ni un modèle opérationnel ni une prévision à long horizon.</p>
+            <a class="project-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/blob/main/Modelisation%20Bay%C3%A9sienne/Pr%C3%A9vision%20solaire/README.md">Méthode et résultats <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="modelisation data">
+          <a class="project-image" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/blob/main/SolarWatch/README.md" aria-label="Ouvrir l'étude de surveillance photovoltaïque SolarWatch">
+            <img src="assets/portfolio/solarwatch-forecast.png" alt="Production mesurée, prévision LSTM et référence de persistance sur un test chronologique">
+            <span class="image-index">03 / ÉNERGIE · SÉRIES TEMPORELLES</span>
+          </a>
+          <div class="project-copy">
+            <div class="project-kicker"><span>Python · PyTorch · scikit-learn</span><span>Monitoring</span></div>
+            <h3>SolarWatch · surveillance photovoltaïque</h3>
+            <p class="project-question">Le LSTM améliore-t-il la prévision de production face à une référence de persistance ?</p>
+            <p>J’ai comparé les prévisions LSTM à la persistance sur un test chronologique et construit un pipeline de surveillance des onduleurs par rapport à la médiane de leurs pairs.</p>
+            <div class="result-line"><span class="result-label">Baisse de MAE</span><strong>25,82 % <small>vs persistance</small></strong></div>
+            <p class="project-caveat">Le jeu couvre deux centrales sur 34 jours et ne contient pas de pannes labellisées ; les alertes sont des candidates à examiner.</p>
+            <a class="project-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/blob/main/SolarWatch/README.md">Protocole, résultats et limites <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="bi">
+          <a class="project-image project-image-dashboard" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/blob/main/Projet%20BI/README.md" aria-label="Ouvrir le détail du tableau de bord Power BI">
+            <img src="assets/portfolio/powerbi-overview.png" alt="Tableau de bord Power BI : montants par secteur, genre, État, année et âge">
+            <span class="image-index">04 / BUSINESS INTELLIGENCE</span>
+          </a>
+          <div class="project-copy">
+            <div class="project-kicker"><span>Power BI · Power Automate</span><span>Analyse métier</span></div>
+            <h3>Transactions en Inde</h3>
+            <p class="project-question">Comment rendre un jeu transactionnel explorable selon les dimensions utiles aux utilisateurs ?</p>
+            <p>J’ai conçu un rapport interactif qui relie les montants agrégés aux secteurs, au genre, aux États, aux années et aux âges, puis automatisé son actualisation.</p>
+            <div class="result-line"><span class="result-label">Livrables</span><strong>Rapport interactif <small>+ actualisation automatisée</small></strong></div>
+            <p class="project-caveat">Les montants dépendent des filtres ; leur définition, période et unité doivent être vérifiées avant interprétation.</p>
+            <a class="project-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/blob/main/Projet%20BI/README.md">Détails du tableau de bord <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <footer>
-        <div class="container">
-            <p>© 2026 Moubarak LASSISSI | Data Scientist | Statistique appliquée &amp; Machine Learning</p>
+    <section class="career-section" id="parcours" aria-labelledby="career-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Parcours & formation</p><h2 id="career-title">Les étapes derrière les projets.</h2></div>
+        <p class="section-intro">Un parcours entre statistique appliquée, recherche et analyse de données en entreprise.</p>
+      </div>
+      <div class="career-grid">
+        <div class="career-column">
+          <p class="career-label">EXPÉRIENCE</p>
+          <article class="career-entry"><time>2026</time><div><h3>Data Analyst & BI Specialist</h3><p>Parker Aerospace · reporting Power BI et SQL, automatisation, contribution à un tableau de bord Python/Dash, aux tests et au déploiement. Détails internes non diffusés.</p></div></article>
+          <article class="career-entry"><time>2025–2026</time><div><h3>Data Analyst · génétique statistique</h3><p>Université d’Angers · ANOVA, tests du rapport de vraisemblance, simulation de QTL, réseaux ARACNE et co-écriture d’une publication HAL.</p></div></article>
+          <article class="career-entry"><time>2025</time><div><h3>Data Scientist</h3><p>IMT Atlantique puis POKAPOK · contrôle qualité de plus de 4 millions d’observations océanographiques, modèles MLP/RNN et pipelines MLOps.</p></div></article>
+          <article class="career-entry"><time>2021–2022</time><div><h3>Statisticien · suivi budgétaire</h3><p>Kara Ville · consolidation de données, indicateurs, tableaux de bord et Excel VBA.</p></div></article>
         </div>
-    </footer>
+        <div class="career-column education-column">
+          <p class="career-label">FORMATION</p>
+          <article class="career-entry"><time>2025–2026</time><div><h3>Master Data Sciences</h3><p>Angers Universités</p></div></article>
+          <article class="career-entry"><time>2023–2025</time><div><h3>Master Ingénierie Statistique</h3><p>Nantes Universités</p></div></article>
+          <article class="career-entry"><time>2022–2023</time><div><h3>Licence en Mathématiques</h3><p>Université de Brest</p></div></article>
+          <article class="career-entry"><time>2017–2020</time><div><h3>Licence Mathématiques Statistiques</h3><p>Université de Kara</p></div></article>
+        </div>
+      </div>
+    </section>
 
-    <script>
-        const navToggle = document.querySelector('.nav-toggle');
-        const navLinks = document.querySelector('.nav-links');
+    <section class="approach-section" id="approche" aria-labelledby="approach-title">
+      <div class="approach-heading">
+        <p class="eyebrow">Comment je travaille</p>
+        <h2 id="approach-title">Des résultats, avec leur mode d’emploi.</h2>
+      </div>
+      <div class="approach-grid">
+        <article><span class="approach-index">01</span><h3>Définir</h3><p>Formuler la question, clarifier l’événement étudié et vérifier la provenance des données.</p></article>
+        <article><span class="approach-index">02</span><h3>Modéliser</h3><p>Choisir une méthode adaptée, expliciter les hypothèses et construire une référence de comparaison.</p></article>
+        <article><span class="approach-index">03</span><h3>Vérifier</h3><p>Contrôler les diagnostics, tester les limites et distinguer un signal statistique d’une conclusion métier.</p></article>
+        <article><span class="approach-index">04</span><h3>Transmettre</h3><p>Présenter les résultats avec figures, indicateurs, code reproductible et réserves d’interprétation.</p></article>
+      </div>
+      <div class="tool-line"><span>PRATIQUES</span><p>R · Python · SQL · RStan · PyTorch · scikit-learn · Power BI · Git · MLflow</p></div>
+    </section>
 
-        navToggle.addEventListener('click', () => {
-            const open = navLinks.classList.toggle('open');
-            navToggle.setAttribute('aria-expanded', String(open));
-        });
+    <section class="research-band" id="recherche" aria-labelledby="research-title">
+      <div>
+        <p class="eyebrow">Publication</p>
+        <h2 id="research-title">Génétique statistique<br><em>et test du rapport de vraisemblance.</em></h2>
+      </div>
+      <div class="research-detail">
+        <p>Co-auteur avec Charles-Elie Rabier et Céline Delmas d’un travail sur le test du rapport de vraisemblance pour la cartographie de gènes dans les familles location-scale.</p>
+        <a class="button button-light" href="https://hal.science/hal-05757737/">Consulter sur HAL <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
 
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                const targetId = this.getAttribute('href');
-                const target = document.querySelector(targetId);
-                if (!target) return;
-                e.preventDefault();
-                const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    <section class="catalogue-section" id="catalogue" aria-labelledby="catalogue-title">
+      <div class="section-heading section-heading-compact">
+        <div><p class="eyebrow">Catalogue complet · travaux et outils</p><h2 id="catalogue-title">Tout le portfolio.</h2></div>
+        <p class="section-intro">Les projets achevés, les travaux d’étude et les projets en cours sont distingués ; chaque lien ouvre le dossier correspondant.</p>
+      </div>
+      <div class="catalogue-grid">
+        <section class="catalogue-group" aria-labelledby="catalogue-bio">
+          <h3 id="catalogue-bio">Biostatistique & R</h3>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Biostatistiques">Génétique statistique & inférence de réseaux <span>R · Python · CatBoost ↗</span></a>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Biostatistiques/DATA%20CHALLENGE%20QRT">Challenge QRT <span>Survie · modélisation ↗</span></a>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/blob/main/Biostatistiques/Statistiques%20en%20grande%20dimension/README_GASOLINE_NIR.md">Spectres NIR : PCR & PLS <span>R · validation croisée ↗</span></a>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Biostatistiques/Glycemie%20stochastique">Glycémie simulée <span>R · projet en cours ↗</span></a>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/R_project">Projets R <span>Analyses · applications ↗</span></a>
+        </section>
 
-                if (navLinks.classList.contains('open')) {
-                    navLinks.classList.remove('open');
-                    navToggle.setAttribute('aria-expanded', 'false');
-                }
-            });
-        });
+        <section class="catalogue-group" aria-labelledby="catalogue-ml">
+          <h3 id="catalogue-ml">Machine learning & IA</h3>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Reinforcement%20Learning">Apprentissage par renforcement <span>DQN · PPO · GridWorld ↗</span></a>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/mlops/mlops_breast_cancer">Pipeline MLOps · cancer du sein <span>Python · scikit-learn ↗</span></a>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/NLP">NLP, Transformers & recherche sémantique <span>T5 · embeddings · RAG ↗</span></a>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Machines%20and%20Deep%20Learning">Machines et Deep Learning <span>Notebooks · modèles ↗</span></a>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Modelisation%20Bay%C3%A9sienne">Autres modèles bayésiens <span>R · Python · simulation ↗</span></a>
+        </section>
 
-    </script>
+        <section class="catalogue-group" aria-labelledby="catalogue-data">
+          <h3 id="catalogue-data">BI, données & calcul</h3>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/QuantDashboard">QuantDashboard <span>R Shiny · VaR · risque ↗</span></a>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/SparkBigData">Spark & MapReduce <span>PySpark · Hadoop ↗</span></a>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Traitement%20d%27image">Traitement d’image <span>Restauration · netteté ↗</span></a>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Statistiques">Statistiques & Big Data <span>R · calcul · données ↗</span></a>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Flask/Projet%20Flask">Application Flask pédagogique <span>Python · web ↗</span></a>
+        </section>
+
+        <section class="catalogue-group" aria-labelledby="catalogue-apps">
+          <h3 id="catalogue-apps">Applications & recherche</h3>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Candidatures">Cap Carrière <span>Flask · suivi de candidatures ↗</span></a>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/blob/main/Modelisation%20Bay%C3%A9sienne/PBC_RStan_Bayes/README.md">Modèle de survie PBC <span>RStan · Weibull AFT ↗</span></a>
+          <a href="https://hal.science/hal-05757737/">Publication en génétique statistique <span>HAL · co-auteur ↗</span></a>
+          <a href="Rapport.pdf">Rapport du challenge SNCF <span>Prévision ferroviaire · PDF ↗</span></a>
+          <a href="Analyse_des%20r%C3%A9sultats.pdf">Rapport d’analyse <span>PDF ↗</span></a>
+          <a href="Rapport.pdf" target="_blank" rel="noopener">Challenge SNCF Transilien <span>Prévision de trafic · rapport PDF ↗</span></a>
+          <a href="Analyse_des%20r%C3%A9sultats.pdf" target="_blank" rel="noopener">Analyse des résultats <span>Rapport PDF ↗</span></a>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div><p class="eyebrow">Échange professionnel</p><h2>Une question ou un projet ?</h2></div>
+    <a class="footer-email" href="mailto:lassissimoubarak20@gmail.com">lassissimoubarak20@gmail.com <span aria-hidden="true">↗</span></a>
+    <div class="footer-bottom"><span>Moubarak LASSISSI · Angers, France</span><span>Portfolio de projets · 2026</span><a href="#accueil">Retour en haut ↑</a></div>
+  </footer>
 </body>
 </html>
