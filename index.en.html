@@ -66,8 +66,8 @@
 
     <section class="work-section" id="projets" aria-labelledby="work-title">
       <div class="section-heading">
-        <div><p class="eyebrow">Selected work · 06 case studies</p><h2 id="work-title">From models to decisions.</h2></div>
-        <p class="section-intro">Applied work in clinical survival, CDISC standards, forecasting, insurance pricing and business intelligence, with methods and limitations made explicit.</p>
+        <div><p class="eyebrow">Selected work · 07 case studies</p><h2 id="work-title">From models to decisions.</h2></div>
+        <p class="section-intro">Applied work in clinical biostatistics, longitudinal mixed models, CDISC standards, forecasting, insurance pricing and business intelligence, with methods and limitations made explicit.</p>
       </div>
       <div class="filter-bar" role="group" aria-label="Filter projects">
         <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
@@ -96,7 +96,7 @@
 
         <article class="project-card" data-category="biostat modelisation">
           <a class="project-image" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/blob/main/cdisc-oncology-pipeline/README.md" aria-label="Open the CDISC oncology clinical pipeline">
-            <img src="assets/portfolio/cdisc-pfs-km.png" alt="Kaplan-Meier progression-free survival curves for the two simulated arms">
+            <img src="assets/portfolio/cdisc-pfs-km-en.png" alt="Kaplan-Meier progression-free survival curves for the two simulated arms">
             <span class="image-index">02 / BIOSTATISTICS · CDISC</span>
           </a>
           <div class="project-copy">
@@ -110,10 +110,26 @@
           </div>
         </article>
 
+        <article class="project-card" data-category="biostat modelisation">
+          <a class="project-image" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/blob/main/mixed-models-ehpad/README.md" aria-label="Open the longitudinal mixed models project">
+            <img src="assets/portfolio/mixed-models-ehpad.png" alt="Simulated functional-autonomy trajectories and model-estimated means">
+            <span class="image-index">03 / BIOSTATISTICS · MIXED MODELS</span>
+          </a>
+          <div class="project-copy">
+            <div class="project-kicker"><span>R · SAS · lme4 · PROC MIXED</span><span>Longitudinal · simulation</span></div>
+            <h3>Mixed models in nursing homes</h3>
+            <p class="project-question">How should repeated measurements nested within residents and facilities be analysed?</p>
+            <p>I compared a naive model with mixed models using random intercepts and slopes, then studied a nutritional intervention’s effect on functional autonomy.</p>
+            <div class="result-line"><span class="result-label">Difference at month 12</span><strong>4.2 points <small>[1.6 ; 6.7]</small></strong></div>
+            <p class="project-caveat">All data are simulated; the SAS program is provided but has not been run.</p>
+            <a class="project-link" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/blob/main/mixed-models-ehpad/README.md">GitHub · methods and results <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+
         <article class="project-card" data-category="modelisation">
           <a class="project-image" href="Modelisation%20Bay%C3%A9sienne/Pr%C3%A9vision%20solaire/README.md" aria-label="Open Bayesian solar forecasting case study">
             <img src="assets/portfolio/solar-forecast.png" alt="Measured solar production compared with a Bayesian forecast and persistence baseline">
-            <span class="image-index">03 / FORECASTING</span>
+            <span class="image-index">04 / FORECASTING</span>
           </a>
           <div class="project-copy">
             <div class="project-kicker"><span>Python · R · Gibbs</span><span>Time series</span></div>
@@ -129,7 +145,7 @@
         <article class="project-card" data-category="modelisation data">
           <a class="project-image" href="SolarWatch/README.md" aria-label="Open the SolarWatch monitoring project">
             <img src="assets/portfolio/solarwatch-forecast.png" alt="Measured production, LSTM forecast and persistence baseline on a chronological test set">
-            <span class="image-index">04 / ENERGY · TIME SERIES</span>
+            <span class="image-index">05 / ENERGY · TIME SERIES</span>
           </a>
           <div class="project-copy">
             <div class="project-kicker"><span>Python · PyTorch · scikit-learn</span><span>Monitoring</span></div>
@@ -145,7 +161,7 @@
         <article class="project-card" data-category="bi">
           <a class="project-image project-image-dashboard" href="Projet%20BI/images/vue-globale-inde.png" aria-label="Open the Power BI dashboard preview">
             <img src="assets/portfolio/powerbi-overview.png" alt="Power BI dashboard: transaction amounts by sector, gender, state, year and age">
-            <span class="image-index">05 / BUSINESS INTELLIGENCE</span>
+            <span class="image-index">06 / BUSINESS INTELLIGENCE</span>
           </a>
           <div class="project-copy">
             <div class="project-kicker"><span>Power BI · Power Automate</span><span>Business analysis</span></div>
@@ -161,7 +177,7 @@
         <article class="project-card" data-category="modelisation">
           <a class="project-image" href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/blob/main/tarification-auto-freMTPL2/README.md" aria-label="Open the motor insurance pricing project">
             <img src="assets/portfolio/insurance-lorenz.png" alt="Pure-premium Lorenz curves comparing the GLM and XGBoost models">
-            <span class="image-index">06 / INSURANCE · ACTUARIAL</span>
+            <span class="image-index">07 / INSURANCE · ACTUARIAL</span>
           </a>
           <div class="project-copy">
             <div class="project-kicker"><span>Python · GLM · XGBoost · SHAP</span><span>Actuarial pricing</span></div>
@@ -224,6 +240,7 @@
       <div class="catalogue-grid">
         <section class="catalogue-group" aria-labelledby="catalogue-bio"><h3 id="catalogue-bio">Biostatistics & R</h3>
           <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/cdisc-oncology-pipeline">CDISC clinical pipeline <span>R · SAS · SDTM · ADaM ↗</span></a>
+          <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/mixed-models-ehpad">Longitudinal mixed models <span>R · SAS · repeated measures ↗</span></a>
           <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Biostatistiques">Statistical genetics & network inference <span>R · Python · CatBoost ↗</span></a>
           <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/tree/main/Biostatistiques/DATA%20CHALLENGE%20QRT">QRT data challenge <span>Survival · modelling ↗</span></a>
           <a href="https://github.com/LASSISSIMoubarak/LASSISSIMoubarak/blob/main/Biostatistiques/Statistiques%20en%20grande%20dimension/README_GASOLINE_NIR.md">NIR spectra: PCR & PLS <span>R · cross-validation ↗</span></a>
